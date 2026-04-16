@@ -2,6 +2,15 @@
 
 Technical test for MonkeyPatch
 
+## Linter
+
+I used Ruff for code checking and linting.
+
+```bash
+uv run ruff check
+uv run ruff format
+```
+
 ## Run code
 
 ### Run with uv
