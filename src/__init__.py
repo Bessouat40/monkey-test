@@ -10,5 +10,5 @@ __all__ = [
     "Instruction",
     "Position",
     "Rotation",
-    "Orientation"
+    "Orientation",
 ]

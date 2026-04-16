@@ -1,9 +1,11 @@
 from .models import Position, Orientation, Rotation
 
+
 class Tractor:
     """
     Tractor used to harvest bananas.
     """
+
     def __init__(self):
         self.position = Position(0, 0)
         self.orientation = Orientation.North

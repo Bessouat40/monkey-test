@@ -3,8 +3,8 @@ from unittest.mock import MagicMock
 
 from src import Position, Orientation
 
-class TestPosition(unittest.TestCase):
 
+class TestPosition(unittest.TestCase):
     def testPositionDistance(self):
         position = Position(0, 0)
         position2 = Position(0, 1)

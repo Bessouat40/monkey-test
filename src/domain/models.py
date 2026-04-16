@@ -2,6 +2,7 @@ from enum import Enum
 from typing import Self
 from dataclasses import dataclass
 
+
 class Orientation(Enum):
     North = "N"
     South = "S"
@@ -42,6 +43,7 @@ class Orientation(Enum):
             case Orientation.East:
                 return Orientation.North
 
+
 @dataclass
 class Position:
     x: int
@@ -49,16 +51,16 @@ class Position:
 
     def move_north(self, n: int) -> Self:
         return Position(self.x, self.y + n)
-    
-    def move_south(self, n:int) -> Self:
+
+    def move_south(self, n: int) -> Self:
         return Position(self.x, self.y - n)
-    
-    def move_west(self, n:int) -> Self:
+
+    def move_west(self, n: int) -> Self:
         return Position(self.x - n, self.y)
-    
+
     def move_east(self, n: int) -> Self:
         return Position(self.x + n, self.y)
-    
+
     def move(self, n: int, orientation: Orientation) -> Self:
         match orientation:
             case Orientation.North:
@@ -69,13 +71,15 @@ class Position:
                 return self.move_west(n)
             case Orientation.South:
                 return self.move_south(n)
-            
+
     def point_distance(self, position: Self) -> int:
         return abs(self.x - position.x) + abs(self.y - position.y)
+
 
 class Rotation(Enum):
     CLOCK_WISE = "clock_wise"
     COUNTER_CLOCK_WISE = "counter_clock_wise"
+
 
 class Instruction(Enum):
     D = "D"

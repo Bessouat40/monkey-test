@@ -2,8 +2,8 @@ import unittest
 
 from src import Orientation
 
-class TestOrientation(unittest.TestCase):
 
+class TestOrientation(unittest.TestCase):
     def testOrientationRotation(self):
         orientation = Orientation.East
         orientation2 = orientation.rotate_clock_wise()

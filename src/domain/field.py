@@ -5,6 +5,7 @@ class Field:
     """
     A field is a place where we cultivate bananas.
     """
+
     def __init__(self, width: int, height: int = None) -> None:
         """
         Args:
@@ -29,9 +30,13 @@ class Field:
             bool: Return True if the position is in the field.
         """
         if position.x < 0 or position.y < 0:
-            raise ValueError("At least one of x or y coordinate is negative and it's not possible.")
-        
+            raise ValueError(
+                "At least one of x or y coordinate is negative and it's not possible."
+            )
+
         if position.x >= self.width or position.y >= self.height:
-            raise ValueError(f"The position : ({position.x}, {position.y}) is out of the field")
-        
+            raise ValueError(
+                f"The position : ({position.x}, {position.y}) is out of the field"
+            )
+
         return True

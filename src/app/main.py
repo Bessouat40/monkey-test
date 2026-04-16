@@ -12,6 +12,7 @@ farmManager = FarmManager(field, tractor)
 
 queue = asyncio.Queue()
 
+
 async def tractor_worker():
     while True:
         instruction, kwargs = await queue.get()
@@ -22,13 +23,16 @@ async def tractor_worker():
         finally:
             queue.task_done()
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     task = asyncio.create_task(tractor_worker())
     yield
     task.cancel()
 
+
 app = FastAPI(lifespan=lifespan)
+
 
 def extract_instruction(instruction_string: str) -> tuple[Instruction, dict]:
     instruction_string = instruction_string.strip().upper()
@@ -42,13 +46,13 @@ def extract_instruction(instruction_string: str) -> tuple[Instruction, dict]:
 
     kwargs = {}
     match = re.search(r"\(([^)]+)\)", instruction_string)
-    
+
     if match:
         raw_params = [p.strip() for p in match.group(1).split(",")]
 
         if instruction == Instruction.A:
             kwargs["n"] = int(raw_params[0])
-            
+
         elif instruction == Instruction.S:
             kwargs["x"] = int(raw_params[0])
             kwargs["y"] = int(raw_params[1])
@@ -56,22 +60,21 @@ def extract_instruction(instruction_string: str) -> tuple[Instruction, dict]:
 
     return instruction, kwargs
 
+
 @app.post("/")
 async def execute_instruction(request: Request):
     raw_body = await request.body()
-    
-    instruction_string = raw_body.decode('utf-8').strip()
+
+    instruction_string = raw_body.decode("utf-8").strip()
     if not instruction_string:
         return {"message": "Aucune instruction reçue"}
-        
+
     try:
         instruction, kwargs = extract_instruction(instruction_string)
-        print(f'instruction: {instruction}, kwargs: {kwargs}')
+        print(f"instruction: {instruction}, kwargs: {kwargs}")
         await queue.put((instruction, kwargs))
-        
+
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
-    
-    return {
-        "message": f"Instruction : {instruction.value} is waiting for execution..."
-    }
+
+    return {"message": f"Instruction : {instruction.value} is waiting for execution..."}

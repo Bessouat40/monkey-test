@@ -1,10 +1,9 @@
 import unittest
-from unittest.mock import patch
 
 from src import Tractor, Orientation, Position, Rotation
 
-class TestTractor(unittest.TestCase):
 
+class TestTractor(unittest.TestCase):
     def testTractorCreation(self):
         tractor = Tractor()
         self.assertEqual(tractor.orientation, Orientation.North)
