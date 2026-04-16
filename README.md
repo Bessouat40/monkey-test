@@ -17,7 +17,7 @@ uv run ruff format
 
 ```bash
 # Use uv to sync dependencies
-# If not available : pip install uv
+# If not installed : pip install uv
 uv sync
 uv run fastapi dev src/app/main.py
 ```
