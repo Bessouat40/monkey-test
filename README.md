@@ -10,17 +10,18 @@ Technical test for MonkeyPatch
 # Use uv to sync dependencies
 # If not available : pip install uv
 uv sync
-uv run fastapi dev
+uv run fastapi dev src/app/main.py
 ```
 
 ### With Docker
 
 ```bash
+docker build -t monkey-test-api .
 docker run -e PYTHONUNBUFFERED=1 -p 8000:8000 monkey-test-api
 ```
 
 ## Run script to test API
 
 ```bash
-uv run tractor_interactions.py
+uv run scripts/tractor_interactions.py
 ```

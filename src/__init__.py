@@ -1,7 +1,7 @@
-from .farm_manager import FarmManager
-from .field import Field
-from .tractor import Tractor
-from .models import Instruction, Position, Rotation, Orientation
+from .domain.farm_manager import FarmManager
+from .domain.field import Field
+from .domain.tractor import Tractor
+from .domain.models import Instruction, Position, Rotation, Orientation
 
 __all__ = [
     "FarmManager",
