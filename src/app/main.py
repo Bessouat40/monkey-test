@@ -6,7 +6,7 @@ import asyncio
 
 from src import FarmManager, Field, Instruction, Tractor, Orientation
 
-field = Field(10)
+field = Field(100)
 tractor = Tractor()
 farmManager = FarmManager(field, tractor)
 
