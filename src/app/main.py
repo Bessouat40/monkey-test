@@ -1,10 +1,17 @@
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI, HTTPException, Request
 import re
 import asyncio
 
 from src import FarmManager, Field, Instruction, Tractor, Orientation
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(message)s",
+)
+logger = logging.getLogger(__name__)
 
 field = Field(100)
 tractor = Tractor()
@@ -19,7 +26,7 @@ async def tractor_worker():
         try:
             await farmManager.execute_instruction(instruction, **kwargs)
         except Exception as e:
-            print(f"Error occured : {e}")
+            logger.error(f"Error occurred: {e}", exc_info=True)
         finally:
             queue.task_done()
 
@@ -71,7 +78,7 @@ async def execute_instruction(request: Request):
 
     try:
         instruction, kwargs = extract_instruction(instruction_string)
-        print(f"instruction: {instruction}, kwargs: {kwargs}")
+        logger.debug(f"Received instruction: {instruction}, kwargs: {kwargs}")
         await queue.put((instruction, kwargs))
 
     except Exception as e:

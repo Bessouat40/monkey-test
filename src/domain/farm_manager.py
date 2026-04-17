@@ -1,8 +1,11 @@
 import asyncio
+import logging
 
 from .field import Field
 from .tractor import Tractor
 from .models import Instruction, Position, Rotation
+
+logger = logging.getLogger(__name__)
 
 
 class FarmManager:
@@ -63,6 +66,6 @@ class FarmManager:
                 self.field.check_position(new_position)
                 self.tractor.update_position(new_position)
         await asyncio.sleep(execution_time / 1000)
-        print(
+        logger.info(
             f"Tractor position: ({self.tractor.position.x}, {self.tractor.position.y}, {self.tractor.orientation.value})"
         )
