@@ -31,9 +31,7 @@ def run_simulation():
 
         except requests.exceptions.ConnectionError:
             print("\n🚨 Unable to connect to the server.")
-            print(
-                "Make sure your API is running with the command: uvicorn main:app"
-            )
+            print("Make sure your API is running with the command: uvicorn main:app")
             break
 
 
