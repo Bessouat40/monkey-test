@@ -1,36 +1,41 @@
 # Monkey Test
 
-Technical test for MonkeyPatch
+Technical test for MonkeyPatch : Rust implementation using [Rocket](https://rocket.rs/).
 
-## Linter
+## Prerequisites
 
-I used Ruff for code checking and linting.
+- [Rust](https://www.rust-lang.org/tools/install) (edition 2024)
 
-```bash
-uv run ruff check
-uv run ruff format
-```
-
-## Run code
-
-### Run with uv
+## Run the API
 
 ```bash
-# Use uv to sync dependencies
-# If not installed : pip install uv
-uv sync
-uv run fastapi dev src/app/main.py
+cd monkey-test
+cargo run
 ```
 
-### With Docker
+The server starts on `http://127.0.0.1:8000`.
+
+## Run tests
 
 ```bash
-docker build -t monkey-test-api .
-docker run -e PYTHONUNBUFFERED=1 -p 8000:8000 monkey-test-api
+cd monkey-test
+cargo test
 ```
 
-## Run script to test API
+## Test the API
+
+### With curl
 
 ```bash
-uv run scripts/tractor_interactions.py
+curl -X POST http://127.0.0.1:8000/ -d "S(2, 1, E)"
+curl -X POST http://127.0.0.1:8000/ -d "A(10)"
+curl -X POST http://127.0.0.1:8000/ -d "G"
+curl -X POST http://127.0.0.1:8000/ -d "A(1)"
+curl -X POST http://127.0.0.1:8000/ -d "D"
+curl -X POST http://127.0.0.1:8000/ -d "D"
+curl -X POST http://127.0.0.1:8000/ -d "A(1)"
+curl -X POST http://127.0.0.1:8000/ -d "D"
+curl -X POST http://127.0.0.1:8000/ -d "A(2)"
 ```
+
+Check the server logs for tractor position output.
